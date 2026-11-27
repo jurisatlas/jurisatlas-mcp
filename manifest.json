@@ -1,0 +1,133 @@
+{
+  "manifest_version": "0.4",
+  "name": "jurisatlas-mcp",
+  "display_name": "JurisAtlas Legal Research (43 Jurisdictions)",
+  "version": "2.0.0",
+  "description": "Read-only official legislation, multi-tier court precedent search, and honest citation verification across 43 jurisdictions.",
+  "long_description": "JurisAtlas connects Claude Desktop directly to official public legislation portals, judicial archives, and court registries across 43 jurisdictions (UK, US, EU/ECHR, Switzerland, Türkiye, Germany, France, Austria, Netherlands, Poland, Nordics, Western Balkans, Australia, New Zealand, and more) using 7 unified read-only tools. It never accesses or modifies your personal files, requires zero API keys, transparently warns if an official portal is unreachable, and clearly distinguishes verified official registry records from unconfirmed web fallback matches.",
+  "author": {
+    "name": "JurisAtlas",
+    "email": "noreply@users.noreply.github.com",
+    "url": "https://github.com/jurisatlas"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jurisatlas/jurisatlas-mcp"
+  },
+  "homepage": "https://jurisatlas.github.io",
+  "documentation": "https://github.com/jurisatlas/jurisatlas-mcp#readme",
+  "support": "https://github.com/jurisatlas/jurisatlas-mcp/issues",
+  "license": "MIT",
+  "privacy_policies": [
+    "https://github.com/jurisatlas/.github/blob/main/SECURITY.md"
+  ],
+  "keywords": [
+    "legal",
+    "law",
+    "legislation",
+    "caselaw",
+    "citation-verification",
+    "jurisatlas",
+    "read-only",
+    "mcp"
+  ],
+  "server": {
+    "type": "uv",
+    "entry_point": "src/jurisatlas_mcp/server.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "${__dirname}",
+        "jurisatlas-mcp",
+        "--countries",
+        "${user_config.countries}"
+      ],
+      "env": {
+        "PYTHONIOENCODING": "utf-8",
+        "JURISATLAS_COUNTRIES": "${user_config.countries}"
+      }
+    }
+  },
+  "user_config": {
+    "countries": {
+      "type": "string",
+      "title": "Enabled Jurisdictions",
+      "description": "Enter 'all' for all 43 jurisdictions, a regional preset (eu+uk+ch, tr+eu, europe+tr, dach, common-law, nordics, balkans), or comma-separated ISO country codes (e.g. uk,ch,eu,tr,de,us).",
+      "default": "all",
+      "required": false
+    }
+  },
+  "tools": [
+    {
+      "name": "list_jurisdictions",
+      "description": "List enabled jurisdictions, their ISO codes, regional groups, official legislation and case law portals, and citation examples (read-only)."
+    },
+    {
+      "name": "search_legislation",
+      "description": "Search official national legislation (statutes, acts, codes, regulations, official gazettes) for a specified jurisdiction (read-only)."
+    },
+    {
+      "name": "search_case_law",
+      "description": "Search court decisions and binding precedents via official judicial APIs and indexed national court archives for a specified jurisdiction (read-only)."
+    },
+    {
+      "name": "get_legal_document_markdown",
+      "description": "Retrieve full Markdown text of a statute or court judgment (HTML or PDF) from an official portal URL or identifier (read-only)."
+    },
+    {
+      "name": "list_court_hierarchy",
+      "description": "Return the 3-tier judicial hierarchy (First Instance, Regional/Appellate, Supreme/Constitutional) and official court sub-portals for a jurisdiction (read-only)."
+    },
+    {
+      "name": "search_tiered_court_decisions",
+      "description": "Search court decisions filtered by judicial tier (first_instance, appellate_regional, supreme_constitutional) or specific sub-court (read-only)."
+    },
+    {
+      "name": "verify_citation",
+      "description": "Verify legal citations against official registries with honest trust labels: VERIFIED_OFFICIAL_RECORD, UNCONFIRMED_WEB_MATCH, or NOT_FOUND (read-only)."
+    }
+  ],
+  "prompts": [
+    {
+      "name": "verify_citations_in_draft",
+      "description": "Audit every statute and case citation in a legal draft against official registries and produce a verification table.",
+      "arguments": [
+        "jurisdiction",
+        "draft_text"
+      ],
+      "text": "Extract every legal citation from the draft, verify each one in the target jurisdiction via verify_citation, and present a clear status table distinguishing VERIFIED_OFFICIAL_RECORD, UNCONFIRMED_WEB_MATCH, and NOT_FOUND."
+    },
+    {
+      "name": "research_statute_and_precedent",
+      "description": "Conduct structured statutory and judicial precedent research on a legal issue in a target jurisdiction.",
+      "arguments": [
+        "jurisdiction",
+        "legal_issue",
+        "court_tier"
+      ],
+      "text": "Inspect the court hierarchy, search relevant enacted statutes and binding precedents, read key document excerpts, and verify every final citation with official links."
+    },
+    {
+      "name": "map_court_hierarchy",
+      "description": "Map the 3-tier judicial system, appeal path, and official court portals for a jurisdiction.",
+      "arguments": [
+        "jurisdiction",
+        "dispute_type"
+      ],
+      "text": "Retrieve the complete judicial hierarchy for the target jurisdiction and explain First Instance, Regional/Appellate, and Supreme/Constitutional courts along with official portal URLs."
+    }
+  ],
+  "compatibility": {
+    "claude_desktop": ">=0.10.0",
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "python": ">=3.11,<4.0"
+    }
+  }
+}

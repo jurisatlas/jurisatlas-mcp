@@ -1,0 +1,68 @@
+[project]
+name = "jurisatlas-mcp"
+version = "2.0.0"
+description = "Unified Multi-Jurisdiction Legal Research, Multi-Tier Court Precedent & Honest Citation Verification MCP Server (42+ Jurisdictions)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "JurisAtlas", email = "noreply@users.noreply.github.com"},
+]
+keywords = [
+    "mcp",
+    "model-context-protocol",
+    "legal",
+    "law",
+    "legislation",
+    "caselaw",
+    "citation-verification",
+    "jurisatlas",
+    "fastmcp",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Legal Industry",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = [
+    "fastmcp>=2.10.5",
+    "httpx>=0.28.1",
+    "beautifulsoup4>=4.13.4",
+    "pydantic>=2.11.4",
+    "ddgs>=9.0.0",
+    "primp>=2.0.0",
+    "pypdf>=5.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+]
+
+[project.urls]
+Homepage = "https://jurisatlas.github.io"
+Repository = "https://github.com/jurisatlas/jurisatlas-mcp"
+Issues = "https://github.com/jurisatlas/jurisatlas-mcp/issues"
+Documentation = "https://github.com/jurisatlas/jurisatlas-mcp#readme"
+
+[project.scripts]
+jurisatlas-mcp = "jurisatlas_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[build-system]
+requires = ["setuptools>=65.0", "wheel"]
+build-backend = "setuptools.build_meta"

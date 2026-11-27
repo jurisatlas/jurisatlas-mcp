@@ -1,0 +1,17 @@
+# Render 1-Click Blueprint for JurisAtlas Unified MCP Server (Live https://<service>.onrender.com/mcp)
+services:
+  - type: web
+    name: jurisatlas-mcp
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    autoDeploy: true
+    envVars:
+      - key: JURISATLAS_COUNTRIES
+        value: all
+      - key: JURISATLAS_TRANSPORT
+        value: streamable-http
+      - key: JURISATLAS_HTTP_PATH
+        value: /mcp
+      - key: PYTHONIOENCODING
+        value: utf-8
