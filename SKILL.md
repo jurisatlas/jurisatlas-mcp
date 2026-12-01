@@ -1,7 +1,7 @@
 ---
 name: jurisatlas-mcp-skill
 description: Unified official multi-jurisdiction legal research, 3-tier court precedent lookup, and honest citation verification across 43 jurisdictions (including Türkiye).
-version: 2.0.0
+version: 2.0.1
 author: JurisAtlas
 license: MIT
 ---

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-JurisAtlas Unified Multi-Jurisdiction Legal Research Engine (v2.0.0).
+JurisAtlas Unified Multi-Jurisdiction Legal Research Engine (v2.0.1).
 
 Refactors the live multi-API national legislation, court decision, PDF/HTML extraction,
 and citation verification engine to route dynamically across all 42+ jurisdictions.

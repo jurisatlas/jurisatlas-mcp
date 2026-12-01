@@ -2,7 +2,7 @@
   "manifest_version": "0.4",
   "name": "jurisatlas-mcp",
   "display_name": "JurisAtlas Legal Research (43 Jurisdictions)",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Read-only official legislation, multi-tier court precedent search, and honest citation verification across 43 jurisdictions.",
   "long_description": "JurisAtlas connects Claude Desktop directly to official public legislation portals, judicial archives, and court registries across 43 jurisdictions (UK, US, EU/ECHR, Switzerland, Türkiye, Germany, France, Austria, Netherlands, Poland, Nordics, Western Balkans, Australia, New Zealand, and more) using 7 unified read-only tools. It never accesses or modifies your personal files, requires zero API keys, transparently warns if an official portal is unreachable, and clearly distinguishes verified official registry records from unconfirmed web fallback matches.",
   "author": {

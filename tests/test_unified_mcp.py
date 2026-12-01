@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Comprehensive Test Suite for `jurisatlas-mcp` v2.0.0.
+Comprehensive Test Suite for `jurisatlas-mcp` v2.0.1.
 
 Covers:
 1. Loading all 42 built-in jurisdictions + Türkiye (`tr`) 43rd jurisdiction & metadata integrity
@@ -840,7 +840,7 @@ def test_mcpb_build_and_zip_manifest_validation(tmp_path: pathlib.Path) -> None:
 
     summary = mcpb_builder.validate_mcpb(built)
     assert summary["manifest_version"] == "0.4"
-    assert summary["package_version"] == "2.0.0"
+    assert summary["package_version"] == "2.0.1"
     assert summary["server_type"] == "uv"
     assert summary["entry_point"] == "src/jurisatlas_mcp/server.py"
     assert set(summary["tools"]) == set(TOOL_NAMES)

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""JurisAtlas Unified Multi-Jurisdiction Legal Research MCP Server (v2.0.0)."""
+"""JurisAtlas Unified Multi-Jurisdiction Legal Research MCP Server (v2.0.1)."""
 from __future__ import annotations
 
 from .engine import (

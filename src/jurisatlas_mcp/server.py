@@ -59,7 +59,7 @@ else:
 from fastmcp import FastMCP
 from pydantic import Field
 
-__version__ = "2.0.0"
+__version__ = "2.0.1"
 
 logging.basicConfig(
     level=logging.INFO,
